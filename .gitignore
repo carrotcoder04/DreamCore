@@ -1,0 +1,14 @@
+bin/
+obj/
+Logs/
+_backup/
+.vs/
+.idea/
+*.user
+.DS_Store
+# Unity
+Client/Library/
+Client/Temp/
+Client/Logs/
+Client/UserSettings/
+Client/Assets/Packages/

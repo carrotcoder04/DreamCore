@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../Library/Network/Network/Network.csproj" />
+  <Project Path="../Library/NetworkServer/NetworkServer/NetworkServer.csproj" />
+  <Project Path="DreamCore/DreamCore.csproj" />
+  <Project Path="DreamCore.Tests/DreamCore.Tests.csproj" />
+</Solution>

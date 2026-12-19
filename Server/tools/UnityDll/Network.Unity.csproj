@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Build Network.dll cho Unity từ mã nguồn Library/Network (KHÔNG sửa Library), giống Network.dll của MTS:
+    bỏ thư mục Extensions/MemoryPack vì Unity dùng bản mã nguồn ở Assets/Scripts/Network/Extensions/MemoryPack
+    (bản đó log lỗi MemRead bằng UnityEngine.Debug). Nhờ vậy DLL không phụ thuộc MemoryPack.
+    Dùng:  ./dev.sh unity   (hoặc dotnet build tools/UnityDll -c Release)
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>Network</AssemblyName>
+    <RootNamespace>Network</RootNamespace>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- Cùng mã nguồn -> cùng DLL ở mọi máy (không lẫn đường dẫn), để ./dev.sh unity không chép đè vô ích. -->
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../../Library'))=/Library/,$(MSBuildThisFileDirectory)=/UnityDll/</PathMap>
+    <LibraryNetworkDir>$(MSBuildThisFileDirectory)../../../Library/Network/Network/</LibraryNetworkDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(LibraryNetworkDir)**/*.cs"
+             Exclude="$(LibraryNetworkDir)Extensions/MemoryPack/**;$(LibraryNetworkDir)bin/**;$(LibraryNetworkDir)obj/**" />
+  </ItemGroup>
+
+</Project>

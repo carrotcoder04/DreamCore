@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../Network/Network/Network.csproj" />
+  <Project Path="NetworkClient/NetworkClient.csproj" />
+</Solution>
